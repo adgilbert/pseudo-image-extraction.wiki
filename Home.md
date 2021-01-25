@@ -47,9 +47,27 @@ The most complex part of these is the fourth step, the custom transforms. These 
 
 Note that these transforms currently apply the transform directly to the image. This can lead to bugs if one transform crops the image and then another later tries to expand it. There are some workarounds in the code now, but in the future it should be modified so that the transforms instead just modify a bounding box and then the bounding box is applied at the end. 
 
-After these transformations are applied the `create_pseudo_images` function can be called. This generates a pseudo image by adding/multiplying uniform noise and blurring the image. A set of appearance transforms for each view is also defined in [export_config.py](https://github.com/adgilbert/pseudo-image-extraction/blob/main/export_config.py] (`pseudo_transforms`). Then a cone is generated and used to mask the image. 
+After these transformations are applied the `create_pseudo_images` function can be called. This generates a pseudo image by adding/multiplying uniform noise and blurring the image. A set of appearance transforms for each view is also defined in [export_config.py](https://github.com/adgilbert/pseudo-image-extraction/blob/main/export_config.py) (`pseudo_transforms`). Then a cone is generated and used to mask the image. 
 
 Note that a `DEBUG_WITH_IMAGES` flag is at the top of [slice_editor.py](https://github.com/adgilbert/pseudo-image-extraction/blob/main/data_handlers/slice_editor.py) which can be used to plot images at various stages. For more fine-grained debugging a `DEBUG_WITH_IMAGES` flag is also in [image_transforms.py](https://github.com/adgilbert/pseudo-image-extraction/blob/main/mesh_utils/image_transforms.py) which will plot an image after every transform is applied. 
+
+# Image Saving
+
+This step simply saves the pseudo and label images created in the previous step. One function (`process_output_image`) is called to change the label values to a wide range from 0-255 for easy visualization. 
+
+Final label values are:
+```
+label_background=40
+lv_blood_pool=70
+rv_blood_pool=100
+la_blood_pool=130
+ra_blood_pool=160
+lv_myocardium=190
+la_myocardium=200
+other_tissue=220
+pericardium=250
+```
+
 
 
 
